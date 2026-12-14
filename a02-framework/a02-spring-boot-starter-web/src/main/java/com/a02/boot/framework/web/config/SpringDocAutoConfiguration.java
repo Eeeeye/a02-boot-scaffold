@@ -29,6 +29,13 @@ import java.util.List;
 @ConditionalOnProperty(prefix = "a02.web.springdoc", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class SpringDocAutoConfiguration {
 
+    /**
+     * 应用未提供 {@link OpenAPI} Bean 时，按配置创建默认文档。
+     * 应用提供自定义文档时，分组仍由 {@link #groupedOpenApis} 单独配置。
+     *
+     * @param properties 文档配置
+     * @return 默认 OpenAPI 文档
+     */
     @Bean
     @ConditionalOnMissingBean(OpenAPI.class)
     public OpenAPI openAPI(SpringDocProperties properties) {
